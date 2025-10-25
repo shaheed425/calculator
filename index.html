@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            display: grid;
+            gap: 5px;
+            grid-template-columns: auto auto auto auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #dcdcdc;
+            height: auto;
+            width: 350px;
+            padding: auto;
+         
+            
+
+        }
+        .a{
+            grid-column: 1/5;
+            background-color: white;
+            height:63px;
+            width: 350px;
+            /* padding-bottom: 200px; */
+             
+
+            
+        }
+        .c{
+            background-color: #81d4fa;
+            padding: 10px;
+        }
+        .b{
+            background-color: #81d4fa;
+            grid-column: 1/5;
+            height: 30px;
+            width: 350px;
+            padding-top: 15px;
+
+        }
+        #sumbtn{
+          background-color: #81d4fa;
+            grid-column: 1/5;
+            height: 30px;
+            width: 350px;
+           
+            border: none;   
+        }
+        button{
+
+            border: none;   
+            background-color: #81d4fa;
+            padding: 10px;
+            height: 30px;
+            width: 60px;
+
+        }
+        #result{
+            border: none;
+              height:63px;
+            width: 350px;
+            display: flex;
+            justify-content: center;
+            font-size: 25px;
+            text-align: right;
+
+        }
+        body{
+            
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="a"><input type="text" id="result"></div>
+        <div class="c"><button onclick="dis('1')">1</button></div>
+        <div class="c"><button onclick="dis('2')">2</button></div>
+        <div class="c"><button onclick="dis('3')">3</button></div>
+        <div class="c"><button onclick="dis('+')">+</button></div>
+        <div class="c"><button onclick="dis('4')">4</button></div>
+        <div class="c"><button onclick="dis('5')">5</button></div>
+        <div class="c"><button onclick="dis('6')">6</button></div>
+        <div class="c"><button onclick="dis('-')">-</button></div>
+        <div class="c"><button onclick="dis('7')">7</button></div>
+        <div class="c"><button onclick="dis('8')">8</button></div>
+        <div class="c"><button onclick="dis('9')">9</button></div>
+        <div class="c"><button onclick="dis('*')">*</button></div>
+       <div class="c"><button onclick="clearresult()">CE</button></div>
+        <div class="c"><button onclick="dis('0')">0</button></div>
+        <div class="c"><button onclick="dis('.')">.</button></div>
+        <div class="c"><button onclick="dis('/')">/</button></div>
+        <div class="b"><button id="sumbtn" onclick="calculate()">=</button></div>
+    </div>
+    <script>
+        let dis=(x)=>{
+            document.getElementById('result').value+=x;
+        }
+        let calculate=()=>{
+            let p=document.getElementById('result').value;
+            if(p===''){
+                alert('please enter a valid expression')
+            
+            }
+            else{
+                let q=eval(p)
+                document.getElementById('result').value=q;
+            }
+        }
+            let clearresult = () => {
+        document.getElementById('result').value = "";
+    }
+        
+    </script>
+</body>
+</html>
